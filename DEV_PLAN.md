@@ -46,3 +46,18 @@ Provide independent CLI and notebook workflows for configuring and inspecting ob
 2. Implement the domain-specific functionality and compare against documented references.
 3. Integrate compatible dependency releases with contract tests.
 4. Qualify Linux distribution artifacts and document limitations.
+
+## Implementation sequence and acceptance
+
+Own ET cosmological background observations and forecast inputs. Physical spectra and instrument properties are supplied via documented interfaces.
+
+Start with contracts and independently runnable synthetic fixtures. Implement model families in isolation; integrate only compatible interfaces. Run scientific reference comparisons separately from software checks.
+
+| Checkpoint | Parent | Work | Acceptance evidence |
+| --- | --- | --- | --- |
+| ETC-02.1 | ETC-02 | Define overlap and spectral normalization | Test detector orientation and separation dependence, aligned/co-located limits and sign handling; document the applicable approximation. |
+| ETC-03.1 | ETC-03 | Build correlated-noise background mixtures | Generate disjoint signal/noise cases and mixtures with explicit CSD phase, noise model and projection metadata. |
+| ETC-04.1 | ETC-04 | Validate stochastic sensitivity diagnostics | Compare spectral uncertainty and power-law-integrated sensitivity under stated integration and covariance assumptions; separate detector response and physical energy density. |
+| ETC-05.1 | ETC-05 | Expose model comparison inputs | Support qualified cosmological spectra and compatible source foregrounds without bundling an estimator. Report frequency-domain and model limitations. |
+
+Record the exact test command, input/model versions, expected quantities and tolerance rationale in the validation documentation. Mark a checkpoint complete only when its required evidence exists.
