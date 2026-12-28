@@ -19,3 +19,9 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 
 - [ ] Establish one strain-normalized isotropic background fixture with overlap conventions for an explicit ET geometry and finite-separation/long-wavelength domain. Verify zero signal and co-located limits independently.
 - [ ] Combine with qualified ET strain noise and evaluate auto/CSD and null leakage before stochastic sensitivity or component separation.
+
+### Network projection and correlated-background milestones
+
+- [ ] **ETC-02.2**: Wrap the qualified ET-Instrument isotropic long-wavelength response with explicit H0, total one-sided strain PSD and Omega convention from GW-Cosmology. Verify arXiv:2205.00416v3 Eq. 5 and the normalized ORF separately; check null and finite-separation limits without implicit geometry scaling.
+- [ ] **ETC-03.2**: Extract the observation-generation interface from the controlled ET-Classical correlated-SGWB pilot so the adapter, not the estimator, owns signal/noise composition. Use independently seeded components and finite-record cross terms; retain the illustrative environment template as a fixture, not a site prediction.
+- [ ] **ETC-04.2**: Compare projected theoretical CSD and ensemble empirical CSD on matched frequency/segment metadata via GW-Core. Distinguish historical ET-D mirror, verified current design, and finite-arm alternatives. Only then derive correlated stochastic-sensitivity forecasts.
