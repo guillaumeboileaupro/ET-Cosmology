@@ -73,3 +73,35 @@ already-projected detector covariance. Use the exact latent sample-grid
 positive interior bins and explicit finite observation crop. See
 [validation](docs/VALIDATION.md) and `scripts/stochastic_sky_pilot.py`.
 The native frozen sky extension is installed by `requirements-test.txt`.
+
+### Controlled signal and noise mixtures
+
+`et_cosmology.mixture.MixedObservation` composes an
+`IndependentSkyObservation` with matched one-sided detector strain PSD
+`(frequency, 3)` and calibrated complex environmental strain ASD columns
+`(frequency, 3, independent_mode)`. Supply explicit noise model,
+geometry and calibration IDs. The input channels are cyclic ET1/ET2/ET3;
+the signal determines the output basis. Native Rust contracts the
+independent noise amplitudes and their CSD, preserving complex phase.
+
+```python
+from et_cosmology.mixture import MixedObservation, CALIBRATION
+
+# signal: IndependentSkyObservation on exact interior rFFT frequencies
+# instrument_psd: supplied strain^2/Hz; environment_asd: strain/sqrt(Hz)
+mix = MixedObservation(signal, signal.background.spectrum.frequencies,
+                       instrument_psd, environment_asd,
+                       signal.geometry.identity(), CALIBRATION,
+                       instrument_model_id, environment_model_id)
+components, total = mix.draw_observation(0, workers=4)
+theory_components, theory_total = mix.expected_periodogram()
+manifest = mix.manifest(0)
+```
+
+Component order is SGWB, instrument and environment. The theoretical
+CSD sum does not discard finite-record cross terms: empirical spectra
+are formed from the actual total samples. For contiguous crops use
+the same `start_sample` and `sample_count` in the observation, expectation
+and manifest. See [validation](docs/VALIDATION.md) for conditional C++
+witness parity and finite-window results. The example is not a measured
+ET design or site sensitivity model.

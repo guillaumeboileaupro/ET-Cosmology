@@ -60,3 +60,17 @@ The PyO3 extension releases the GIL, returns packed little-endian binary64
 records, and Python exposes a frame- and geometry-identified response and
 GW-Core SpectralMatrix in strain. No optical model, noise calibration or
 likelihood is introduced by this adapter.
+
+## Owned calibrated mixture boundary
+
+`MixedObservation` owns the observation and model identity contract,
+not the detector noise calibration or estimator. It consumes caller
+supplied strain ASD modes and independent detector PSD on the exact
+source interior FFT subset; basis rotation precedes the native Rust
+noise covariance and Fourier contraction. Root namespaces (1, component)
+and (2, component, realization, population) distinguish sky and noise.
+The Rust bindings use checked packed binary64 inputs and bounded result
+buffers; the Python adapter uses compiled NumPy RNG and FFT operations.
+ET-Classical and ET-ML may consume separately retained components and
+the shared calibrated mixed observation. Cropped frequency bins must
+not be admitted as independent proper-complex likelihood samples.
