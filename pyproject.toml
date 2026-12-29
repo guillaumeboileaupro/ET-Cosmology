@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "et-cosmology"
+version = "0.1.0.dev0"
+requires-python = ">=3.10"
+license = {text = "GPL-3.0-only"}
+description = "Einstein Telescope cosmological background observation adapters"
+dependencies = [
+  "numpy>=1.26,<3",
+  "gw-core[spectral] @ git+https://github.com/guillaumeboileaupro/GW-Core.git@5e52c937f51f837f52843829ce6cf7f32748d230",
+  "gw-cosmology @ git+https://github.com/guillaumeboileaupro/GW-Cosmology.git@25d1b45346400047fc9fb481d220d900e848bc03",
+  "et-instrument[spectral] @ git+https://github.com/guillaumeboileaupro/ET-Instrument.git@a93f8e991fb4e03139c408c6bbf450bea7bdd9c5"
+]
+[tool.setuptools.packages.find]
+where = ["src"]

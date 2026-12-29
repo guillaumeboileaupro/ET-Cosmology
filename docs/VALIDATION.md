@@ -19,3 +19,48 @@ The scientific requirements and interface design are defined. Model implementati
 - ETC-05: Provide independent CLI and notebook workflows for configuring and inspecting observations.
 
 Scientific results and performance targets are not established by documentation or contract tests alone.
+
+## Native finite-arm signal-only projection
+
+For positive frequency f, explicit H0 in s^-1 and dimensionless energy
+density Omega, GW-Cosmology owns the total one-sided strain spectrum
+S_h=3*H0^2*Omega/(2*pi^2*f^3). ET-Instrument owns the dimensionless
+isotropic R_ij, with convention C_ij=E[X_i conj(X_j)] per Hz and
+physical C_ij=S_h*R_ij. Its historical triangle model has long-wavelength
+R_ii=3/20, R_ij=-3/40 for cyclic signs, recovering
+[Janssens et al., arXiv:2205.00416v3](https://arxiv.org/abs/2205.00416v3)
+Eq. 11. The normalized overlap is deliberately not used in the projection.
+
+Input is a shared ordered positive-frequency grid, a nonnegative Omega
+array (no interpolation), or the pinned phenomenological phase-transition
+double-break model of GW-Cosmology with explicit parameters. The
+geometry is an explicitly identified static bare Michelson network and
+the isotropic sky shares its Cartesian frame. DC is not admitted for
+Omega-to-strain conversion. The output is signal-only theoretical CSD,
+not time-series data, and the optional null basis is synthesized before
+forming directional covariance. Finite-frequency null leakage is retained.
+
+Reproduce:
+
+```bash
+cargo test --manifest-path native/rust/Cargo.toml
+python -m pip install -r requirements-test.txt -e . ./native/python
+ET_COSMOLOGY_REQUIRE_NATIVE=1 python -m unittest discover -s tests -v
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/projection_pilot.py
+```
+
+The independent checks use the long-wavelength ET covariance, explicit
+total-strain normalization, numerical integration along each photon path
+and the GW-Cosmology scalar double-break Python reference. Test exact zero
+signal, explicit H0 scaling, mismatched arrays/frames, invalid model parameters,
+nonzero null leakage, complex CSD agreement with auto-scaled absolute
+errors and bitwise 1/4-worker parity. The bounded pilot uses 128 frequencies
+1-3000 Hz and a 24x48 sky grid. The numeric result/serialization budget is
+608 bytes per bin; source and response intermediate vectors fit inside that
+peak numeric buffer bound. Python copies, sky tuples, caller-owned arrays
+and thread stacks are excluded; report whole-process RSS separately.
+
+The phenomenological test parameters are illustrative, not inferred
+cosmology. No current ET design, real optical calibration, noise, site
+covariance, measured power spectral density, component separation or
+sensitivity forecast is qualified by this test.

@@ -22,7 +22,7 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 
 ### Network projection and correlated-background milestones
 
-- [ ] **ETC-02.2**: Wrap the qualified ET-Instrument isotropic long-wavelength response with explicit H0, total one-sided strain PSD and Omega convention from GW-Cosmology. Verify arXiv:2205.00416v3 Eq. 5 and the normalized ORF separately; check null and finite-separation limits without implicit geometry scaling.
+- [ ] **ETC-02.2**: Wrap the qualified ET-Instrument isotropic long-wavelength response with explicit H0, total one-sided strain PSD and Omega convention from GW-Cosmology. Verify arXiv:2205.00416v3 Eq. 11 and the normalized ORF separately; check null and finite-separation limits without implicit geometry scaling.
 - [ ] **ETC-03.2**: Extract the observation-generation interface from the controlled ET-Classical correlated-SGWB pilot so the adapter, not the estimator, owns signal/noise composition. Use independently seeded components and finite-record cross terms; retain the illustrative environment template as a fixture, not a site prediction.
 - [ ] **ETC-04.2**: Compare projected theoretical CSD and ensemble empirical CSD on matched frequency/segment metadata via GW-Core. Distinguish historical ET-D mirror, verified current design, and finite-arm alternatives. Only then derive correlated stochastic-sensitivity forecasts.
 
@@ -30,3 +30,9 @@ Complete these checkpoints within their parent tasks; keep the parent open until
 
 - [ ] **Native production gate**: Consume GW-Cosmology and ET-Instrument native model/response contracts; implement bounded Rust composition and validation of full network covariance without duplicating equations. Record owned native API, shared data schema, independent scientific parity, Linux build, parallel CPU and bounded-memory measurements. Qualify CUDA/ROCm and distributed execution by workload; do not close this gate on documentation or Python-only tests.
 - [ ] **Constants and configuration gate**: Audit all physical literals and consume versioned GW-Constants where applicable; retain explicit configuration, reference fixtures and historical parameter sets; test unit and binary64 parity.
+
+### Native physical signal projection
+
+- [ ] **ETC-02.2a / ETC-04.2a**: Compose the pinned Rust GW-Cosmology positive-frequency total-strain conversion and double-break model with pinned ET-Instrument finite-arm response. Explicit H0, tabulated Omega or model parameters, exact axes, geometry/sky identities and distinct detector/null bases; verify the long-wavelength published ET normalization, zero signal, unequal-arm finite-separation independent path-integral oracle and deterministic workers. Measure a bounded signal-only pilot.
+- [ ] **ETC-03.2a**: Extend the validated signal-only projection to independent sky Fourier draws and time-domain ET signal-only ensembles. Retain the source band and sampling convention, direct amplitude-basis null response and phase. Compare empirical complex periodograms to the finite-window expectation before any likelihood.
+- [ ] **ETC-03.2b / ETC-04.2b**: Independently compose the strain signal and qualified ET instrument noise records using distinct RNG streams, record finite-realization cross terms and calibrated observable identities. Keep measured site/current-design qualification and inference outside this signal-only milestone.

@@ -83,3 +83,22 @@ Consume GW-Cosmology and ET-Instrument native model/response contracts; implemen
 4. Measure parallel scaling, memory, deterministic CPU behavior and supported GPU/HPC execution through GW-Compute; preserve Linux-only qualification.
 
 Python-only implementation is not production completion.
+
+### ETC-02.2a: native finite-arm signal projection acceptance
+
+- Use the exact same pinned Rust response and cosmological spectral
+  equations owned by ET-Instrument and GW-Cosmology, respectively.
+  The native adapter multiplies total one-sided strain PSD by the
+  dimensionless physical response; never use the normalized overlap
+  as a power transfer. Use explicit positive-frequency H0/Omega and
+  reject axis, frame, budget or basis mismatches.
+- Return the Omega and total strain grid, dimensionless response
+  and GW-Core complex strain spectral matrix with model and geometry/sky
+  identities. Zero Omega yields exactly zero detector CSD.
+- Independently check the historic ideal equilateral triangle
+  long-wavelength normalization, unequal-arm/separated geometry
+  path-integral reference, native phase-transition spectrum against
+  GW-Cosmology Python scalar reference, and direct null power.
+- Compare 1/4-worker output and report bounded 128-frequency, 24x48
+  quadrature pilot errors and process memory. Signal-only covariance
+  is not an empirically estimated PSD, noise mixture or a forecast.

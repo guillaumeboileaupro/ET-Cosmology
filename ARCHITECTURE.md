@@ -48,3 +48,15 @@ Consume GW-Cosmology and ET-Instrument native model/response contracts; implemen
 ## Shared physical constants
 
 Consume [GW-Constants](https://github.com/guillaumeboileaupro/GW-Constants) at a pinned compatible catalog version when physical or detector reference values are needed. Do not introduce local duplicates. Keep explicit model parameters, actual orbits, and historical reproduction fixtures distinct from the universal catalog.
+
+## Owned projection boundary
+
+The native `et-cosmology-kernels` crate composes the pinned
+`gw-cosmology-kernels` source spectrum with the pinned
+`et-instrument-kernels` isotropic geometric response. It owns only the
+physical multiplication C=S_h R, input/admission checks and bounded result
+records. It does not duplicate any cosmological model or detector equation.
+The PyO3 extension releases the GIL, returns packed little-endian binary64
+records, and Python exposes a frame- and geometry-identified response and
+GW-Core SpectralMatrix in strain. No optical model, noise calibration or
+likelihood is introduced by this adapter.
