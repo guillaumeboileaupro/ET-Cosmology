@@ -206,3 +206,31 @@ with empirical periodograms for each component and their sum. For the
 paired crop, uncertainty is measured across independent latent records,
 never by treating cropped bins as independent. See
 `scripts/mixture_pilot.py` for fixture, tolerances and resource reporting.
+
+[CI 52596061921](https://github.com/guillaumeboileaupro/ET-Cosmology/actions/runs/52596061921),
+head `aa3b0c6c183b065c6da163a2137cf94d37e36bab`, passed the two Rust
+tests, ten Python integration tests, the independent C++ test and all
+three projection/observation pilots. The controlled mixture uses 256
+independent latent 2048-sample records at 2048 Hz, 793 interior 8-800 Hz
+bins, 72 sky nodes, two environment modes, and paired 768-sample crops
+starting at sample 173.
+
+| Normalized empirical complex CSD RMS | Full | Crop |
+| --- | ---: | ---: |
+| Cosmological SGWB | 0.0624842 | 0.0661700 |
+| Independent instrumental strain | 0.0639027 | 0.0627080 |
+| Conditional environment | 0.0613815 | 0.0792348 |
+| Total mixture | 0.0642631 | 0.0731865 |
+
+Full-grid finite-ensemble errors are on the 1/sqrt(256) scale.
+The C++ conditional covariance and directly projected native Rust
+noise covariance agree to 4.253e-16 relative to each frequency's largest
+environment CSD entry. Max absolute standardized cross-term means,
+based on independent-record SE and total theoretical channel auto scales,
+are 3.598 (full) and 2.839 (crop); these are multiple comparisons and not
+proof that the population model is universally independent. Maximum
+relative finite-record CSD closure is 7.115e-16 (full), 6.857e-16 (crop);
+Parseval discrepancies are 8.438e-15 and 5.329e-15 respectively. Whole
+pilot 5.583 s, peak process RSS 70,088 KiB. No measured site calibration,
+optical readout, current ET-D verification, estimator or likelihood
+independence claim is implied. Only the controlled mixture subgate is closed.
