@@ -102,3 +102,25 @@ Python-only implementation is not production completion.
 - Compare 1/4-worker output and report bounded 128-frequency, 24x48
   quadrature pilot errors and process memory. Signal-only covariance
   is not an empirically estimated PSD, noise mixture or a forecast.
+
+### ETC-03.2a.1: independent full and finite-window observation
+
+- Use the common GW-Core IndependentSkySampler with total strain PSD from
+  pinned native GW-Cosmology projection and explicit ordered sky fractions.
+  Signal namespace (1, component_id) is disjoint from subsequent noise
+  namespaces; realization/node streams are separately identified.
+- Require the source projection frequency axis to be an exact subset of
+  the positive interior latent rFFT grid (no resampling, zero DC/even
+  Nyquist, odd highest bin supported). Verify physical strain/geometry/
+  sky identity and native C=S_h R. Contract actual independent coefficients
+  with the pinned Rust ET frozen transfer, never factor the projected CSD.
+- Select a supported contiguous same-rate observation crop and compare
+  independent ensemble empirical periodograms to the common exact
+  finite-window expectation including both frequency signs. Retain window
+  and crop provenance, compare Parseval, direct independent photon-path
+  reference, zero signal and worker identity.
+- Pilot: 256 independent latent realizations, 4096 samples at 4096 Hz,
+  8-1500 Hz active band, 6x12 bounded quadrature, paired 1536-sample crop.
+  Score full complex errors normalized by per-channel auto power. Record
+  empirical sampling uncertainty, cache/latent bytes, RSS, and timing.
+  No effective independent count for cropped bins or measured site claim.

@@ -1,1 +1,2 @@
 numpy==2.3.5
+et-instrument-rust-native @ git+https://github.com/guillaumeboileaupro/ET-Instrument.git@bf4078626bf3efceccbbd6eeedb034f194e69660#subdirectory=native/python

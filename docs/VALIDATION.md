@@ -89,3 +89,47 @@ the CI log. These are bounded single-process measurements, not general
 scaling evidence or a sensitivity forecast. The signal-only checkpoint
 is complete; empirical CSD, noise/source mixture and real optical/site
 conditions are separate.
+
+## Independent periodic SGWB sky observations
+
+The source is a real finite periodic latent strain field defined at t=0
+in the declared Cartesian frame. The GW-Core independent sampler splits
+total strain PSD into w/(8*pi) per polarization/cell. A root seed and
+spawn key (1, component_id, realization_id, node) select independent
+PCG64 streams. The two polarizations are independent within each node.
+The explicit source frequency array must exactly match a positive
+interior subset of the latent real FFT grid; omitted bins, DC and even
+Nyquist have zero power. Odd highest bins may be complex. No extrapolation,
+covariance eigenfactorization or projected-channel random draw is used.
+
+ET-Instrument's Rust FrozenSkyTransfer contracts the actual weighted
+complex coefficients with its static finite-arm directional response,
+with no additional weight or gain. Null amplitudes are directly
+projected before squaring. NumPy compiled RNG and real FFT provide the
+host interface; the detector physics and complex contraction are Rust.
+A same-rate observation crops the actual latent record at explicit
+integer start/count without padding, wrap or resampling.
+
+Use the GW-Core exact rectangular periodogram expectation for a finite
+record, including both positive and negative latent frequency leakage.
+Within a crop, Fourier bins generally have nonzero covariance and
+pseudo-covariance; this test does not qualify independent likelihood bins.
+Compare full-grid and cropped empirical averages with the corresponding
+expectations, including complex CSDs and direct null powers; preserve
+finite ensemble errors and discrete Parseval for each realization.
+
+```bash
+python -m pip install -r requirements-test.txt -e . ./native/python
+ET_COSMOLOGY_REQUIRE_NATIVE=1 python -m unittest discover -s tests -v
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/stochastic_sky_pilot.py
+```
+
+The 256 paired frozen latent/full and cropped observations use 4096
+samples at 4096 Hz, active 8-1500 Hz, and a 6x12 shared sky quadrature;
+the 1536-sample crop starts at sample 173. Model parameters match the
+illustrative double-break fixture. This is a bounded grid experiment,
+not an astrophysical or quadrature-convergence claim. Numeric transfer,
+latent/projection and full Fourier/time record budgets are separate;
+compiled backend workspace, Python objects and caller arrays are not
+included. Whole-process peak RSS is reported. Actual optical calibration,
+environmental noise and mixed observations remain open.

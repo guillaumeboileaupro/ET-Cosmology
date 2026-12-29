@@ -43,3 +43,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Qualify finite-arm cosmological spectrum
         run: python scripts/projection_pilot.py
+      - name: Qualify independent full-grid and finite-window SGWB periodograms
+        run: python scripts/stochastic_sky_pilot.py
