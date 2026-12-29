@@ -141,3 +141,28 @@ separate relative check. The N amplitude has a cancellation condition
 number that grows at low frequency, so dividing deterministic residuals
 by N alone is not a justified binary64 tolerance. Ensemble CSD residuals
 are separately normalized by each channel's auto power.
+
+### Measured independent sky observation pilot - 2026-12-29
+
+[CI 52575302061](https://github.com/guillaumeboileaupro/ET-Cosmology/actions/runs/52575302061)
+passed both jobs, including seven Python/native tests and the independent
+ensemble on commit `b8205c6c27287442cac550e70df03ce079cb64b0`.
+For the 256 paired one-second parent records and same-realization
+1536-sample crops, the grid contains 1,493 active bins and 72 sky nodes.
+
+| Comparison | RMS auto-scaled CSD error | Max auto-scaled CSD error | Mean auto ratios D12/D123/N |
+| --- | ---: | ---: | --- |
+| Full grid | 0.0626677 | 0.247202 | 1.000786 / 0.997912 / 0.997761 |
+| Cropped grid | 0.0893390 | 0.206156 | 0.909490 / 0.918603 / 0.975950 |
+
+The full-grid RMS is consistent with the scale 1/sqrt(256) = 0.0625.
+The cropped means are not treated as an average over independent bins:
+the diagnostic additionally computes the standard error of the
+frequency-averaged auto ratio across the 256 independent latent records.
+The full and cropped comparisons are paired, not disjoint ensembles.
+The maximum relative discrete Parseval discrepancy was 7.883e-15.
+The native cache and one coefficient cube used 10,319,616 and 3,439,872
+bytes respectively. The complete pilot took 6.464 s, peak process RSS
+72,084 KiB. See CI for manifests and all model/grid/sky identities.
+These are bounded static signal-only measurements and do not establish
+site/cavity response, anisotropic convergence, noise or likelihood.
