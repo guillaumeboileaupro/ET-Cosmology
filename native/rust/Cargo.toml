@@ -5,5 +5,5 @@ edition = "2021"
 license = "GPL-3.0-only"
 publish = false
 [dependencies]
-et-instrument-kernels = { git = "https://github.com/guillaumeboileaupro/ET-Instrument.git", rev = "a93f8e991fb4e03139c408c6bbf450bea7bdd9c5" }
+et-instrument-kernels = { git = "https://github.com/guillaumeboileaupro/ET-Instrument.git", rev = "bf4078626bf3efceccbbd6eeedb034f194e69660" }
 gw-cosmology-kernels = { git = "https://github.com/guillaumeboileaupro/GW-Cosmology.git", rev = "25d1b45346400047fc9fb481d220d900e848bc03" }

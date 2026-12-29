@@ -10,7 +10,12 @@ Each integration records the compatible release and shared schema version in its
 
 ## Native signal-only projection pins
 
-- GW-Core: `5e52c937f51f837f52843829ce6cf7f32748d230`, shared sky and SpectralMatrix schema 1.
+- GW-Core: `94d44ba8925520b22dd7c8540710cd416851194c`, shared sky and SpectralMatrix schema 1.
 - GW-Cosmology: `25d1b45346400047fc9fb481d220d900e848bc03`, native total strain and double-break spectrum.
-- ET-Instrument: `a93f8e991fb4e03139c408c6bbf450bea7bdd9c5`, native static finite-arm geometric response.
+- ET-Instrument: `bf4078626bf3efceccbbd6eeedb034f194e69660`, native static finite-arm geometric response.
 - GW-Constants: transitive pinned catalog through ET-Instrument. H0 remains an explicit cosmological parameter.
+
+The shared GW-Core independent sky sampler owns the RNG/grid/strain
+normalization contract. ET-Instrument's pinned Rust binding is required
+for the frozen sky transfer/complex coefficient contraction. No detector
+response or random convention is duplicated in ET-Cosmology.

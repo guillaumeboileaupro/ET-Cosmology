@@ -64,3 +64,12 @@ print(result.manifest())
 The adapter uses the physical strain response, not the normalized ORF.
 The geometry is the historical ideal static bare-Michelson model; no
 optical cavity, real ET site, measured noise or forecast is implied.
+
+### Independent SGWB observations
+
+Generate a signal by projecting independently seeded sky/polarization
+Fourier coefficients with the pinned native ET response, not by drawing
+already-projected detector covariance. Use the exact latent sample-grid
+positive interior bins and explicit finite observation crop. See
+[validation](docs/VALIDATION.md) and `scripts/stochastic_sky_pilot.py`.
+The native frozen sky extension is installed by `requirements-test.txt`.
