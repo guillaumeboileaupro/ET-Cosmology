@@ -37,13 +37,27 @@ class SkyObservationTests(unittest.TestCase):
         psd=np.zeros(len(self.f));psd[self.idx]=self.b.total_strain_psd
         drivers=IndependentSkySampler(self.axis,psd,self.sky,42,(1,0))
         expected=np.zeros((len(self.f),3),complex)
+        absolute_scale=np.zeros(len(self.f))
+        from et_instrument.network_basis import triangle_basis_matrix
+        w=triangle_basis_matrix()
         for node,(k,u,v) in enumerate(zip(self.sky.k,self.sky.u,self.sky.v)):
             r=directional_reference(self.g,self.f[self.idx],k=k,u=u,v=v,
-                                    frame_id=self.g.frame_id,basis="null")
-            expected[self.idx]+=np.einsum("fcp,fp->fc",r,drivers.draw_node(5,node)[self.idx])
+                                    frame_id=self.g.frame_id,basis="detector")
+            z=drivers.draw_node(5,node)[self.idx]
+            expected[self.idx]+=np.einsum("fcp,fp->fc",w@r,z)
+            # Condition the cancellation error on the independently computed
+            # sum of absolute detector/polarization contributions, not on
+            # the nearly vanishing N amplitude (which scales as f^3).
+            absolute_scale[self.idx]+=np.einsum("fcp,fp->f",abs(r),abs(z))
         actual=self.s.draw_fourier(5,workers=4)
-        scale=np.max(np.abs(expected),axis=0)
-        self.assertLess(float(np.max(abs(actual-expected)/scale)),5e-13)
+        scale=absolute_scale>0
+        residual=np.max(abs(actual-expected),axis=1)
+        self.assertTrue(np.all(residual[~scale]==0.))
+        self.assertLess(float(np.max(residual[scale]/absolute_scale[scale])),
+                        128*np.finfo(float).eps)
+        # Keep a relative active-channel check independently of the null.
+        active_scale=np.max(abs(expected[:,:2]),axis=0)
+        self.assertLess(float(np.max(abs(actual[:,:2]-expected[:,:2])/active_scale)),5e-13)
         self.assertTrue(np.array_equal(actual,self.s.draw_fourier(5,workers=1)))
         self.assertFalse(np.array_equal(actual,self.s.draw_fourier(6)))
         self.assertTrue(np.all(actual[0]==0.))

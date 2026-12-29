@@ -133,3 +133,11 @@ latent/projection and full Fourier/time record budgets are separate;
 compiled backend workspace, Python objects and caller arrays are not
 included. Whole-process peak RSS is reported. Actual optical calibration,
 environmental noise and mixed observations remain open.
+
+For the individual complex realization oracle, the error bound uses the
+independently integrated sum of absolute detector/polarization contributions
+at each frequency (128 binary64 eps). The active channels also have a
+separate relative check. The N amplitude has a cancellation condition
+number that grows at low frequency, so dividing deterministic residuals
+by N alone is not a justified binary64 tolerance. Ensemble CSD residuals
+are separately normalized by each channel's auto power.
