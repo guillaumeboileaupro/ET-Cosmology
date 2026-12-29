@@ -3,6 +3,7 @@
 use et_instrument_kernels::{self as instrument, Geometry, Matrix, SkyTuple};
 use gw_cosmology_kernels::{self as cosmology, PhaseTransition};
 use std::mem::size_of;
+pub mod noise;
 
 #[derive(Debug)]
 pub enum Error { Domain, Budget, Range, Response(instrument::Error), Spectrum(cosmology::Error) }

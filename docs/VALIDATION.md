@@ -190,3 +190,19 @@ much higher uncertainty despite many frequency bins, owing to shared
 source contributions/window leakage. This diagnostic is not a
 general likelihood independence test or proof of zero model bias.
 Rerun whole pilot 6.583 s, peak process RSS 72,276 KiB.
+
+### Controlled calibrated strain mixture (ETC-03.2b.1)
+
+The mixed-observation API consumes supplied detector strain PSD and
+complex environment ASD columns, not a measured site or design curve.
+The C++ body-wave witness test and synthetic unequal instrument PSD are
+explicitly conditional. Three independent population streams share the
+record axis and root seed but have disjoint namespaces. Native Rust
+contracts each noise population at the amplitude level and constructs
+its own complex Hermitian CSD. The total is the sum of population CSDs
+only in expectation; each finite realization includes three Hermitian
+cross terms. The pilot compares exact windowed theoretical expectations
+with empirical periodograms for each component and their sum. For the
+paired crop, uncertainty is measured across independent latent records,
+never by treating cropped bins as independent. See
+`scripts/mixture_pilot.py` for fixture, tolerances and resource reporting.

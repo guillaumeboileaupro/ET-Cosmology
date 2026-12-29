@@ -124,3 +124,31 @@ Python-only implementation is not production completion.
   Score full complex errors normalized by per-channel auto power. Record
   empirical sampling uncertainty, cache/latent bytes, RSS, and timing.
   No effective independent count for cropped bins or measured site claim.
+
+### ETC-03.2b.1 / ETC-04.2b.1: controlled calibrated strain mixture
+
+- Accept exact matched interior rFFT frequency axes and caller-declared
+  geometry/calibration identities. Instrumental noise is independent in
+  cyclic ET1/ET2/ET3; environment consists of independent complex strain
+  ASD columns. Rotate amplitudes before constructing CSD in D12/D123/N.
+- Retain the single physical sky draw and use independent instrument and
+  environment streams (2, component_id, realization_id, population).
+  The Rust three-channel kernel contracts complex factors and latent
+  modes and constructs positive-semidefinite covariance without a
+  total-CSD factorization; NumPy handles basis rotation, PCG64 and FFT.
+- Compare native complex covariance and draws to independent NumPy
+  matrix products, exact stream replay, phase, zero modes, invalid
+  axes and budgets. Pilot against the pinned ET-Instrument conditional
+  C++ body-wave network covariance; use synthetic unequal instrument
+  strain PSD and explicit signed complex witness transfer.
+- For 256 independent latent records at 2048 Hz with 2048 samples,
+  8-800 Hz active frequencies and paired contiguous 768-sample crop,
+  compare individually scored empirical component and total complex
+  CSD to exact finite-window expectations. Explicitly calculate all
+  three cross-population terms and verify CSD closure and Parseval.
+  Score each population using its theoretical auto root product,
+  RMS < 0.14; cross-term mean < 6 SE across independent records,
+  not frequency bins. Record runtime and RSS.
+- No current ET detector sensitivity, measured site or inference claim.
+  A subsequent gate must consume a verified calibration and use
+  appropriately qualified full-window or correlated-bin likelihoods.

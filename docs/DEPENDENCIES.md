@@ -19,3 +19,10 @@ The shared GW-Core independent sky sampler owns the RNG/grid/strain
 normalization contract. ET-Instrument's pinned Rust binding is required
 for the frozen sky transfer/complex coefficient contraction. No detector
 response or random convention is duplicated in ET-Cosmology.
+
+For the mixed-observation qualification only, CI checks out the same pinned
+ET-Instrument revision used by the Rust projection and the GW-Constants
+revision `9fe32be3d39e883388903c8738179a75d7972c1c`, compiles the independent
+C++20 witness model with pybind11 2.13.6, and compares it against the native
+Rust mixture CSD. The library accepts already calibrated ASD factors and
+does not require a C++ installation to simulate supplied noise modes.
