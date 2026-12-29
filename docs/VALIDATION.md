@@ -64,3 +64,28 @@ The phenomenological test parameters are illustrative, not inferred
 cosmology. No current ET design, real optical calibration, noise, site
 covariance, measured power spectral density, component separation or
 sensitivity forecast is qualified by this test.
+
+### Bounded measured evidence - 2026-12-29
+
+[Repository checks 52543570383](https://github.com/guillaumeboileaupro/ET-Cosmology/actions/runs/52543570383)
+passed on PR head `541a6ef549bbfda19473fee9fd622d01acf82407`:
+standalone native composition, independent reference/invalid-input
+tests and the projection pilot. The ideal-triangle fixture evaluated
+128 strictly positive log-spaced frequency bins from 1 to 3,000 Hz
+and 1,152 angular nodes. H0=2.2e-18 s^-1, peak frequency 30 Hz,
+peak Omega=1e-10, break ratio 0.3 and intermediate slope 1.
+
+- Maximum auto-scaled complex CSD discrepancy against independent
+  direct photon-path reference: 7.433e-15.
+- Maximum relative total strain PSD difference against GW-Cosmology
+  scalar reference: 0.0 on this grid.
+- Bitwise identical 1/4-worker output.
+- Numeric result+serialization budget 77,824 bytes.
+- Native call incl. Python adapter: 0.04882 s (1 worker), 0.02976 s (4).
+  Whole pilot 1.577 s, peak process RSS 52,348 KiB.
+
+Full manifest (model, geometry, sky, frequency and source digests) is in
+the CI log. These are bounded single-process measurements, not general
+scaling evidence or a sensitivity forecast. The signal-only checkpoint
+is complete; empirical CSD, noise/source mixture and real optical/site
+conditions are separate.
