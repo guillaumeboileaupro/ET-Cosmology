@@ -25,6 +25,19 @@ def error(empirical,theory):
                 np.diagonal(empirical,axis1=1,axis2=2).real/auto,axis=0).tolist()}
 
 
+def realization_mean_diagnostic(record_ratios):
+    """Estimate mean uncertainty across independent records, not across bins."""
+    values=np.asarray(record_ratios)
+    mean=values.mean(axis=0)
+    se=values.std(axis=0,ddof=1)/np.sqrt(len(values))
+    if np.any(se<=0):
+        raise AssertionError("independent-record variance required")
+    z=(mean-1)/se
+    assert np.max(abs(z))<6.
+    return {"mean_ratio":mean.tolist(),"standard_error":se.tolist(),
+            "standardized_mean_error":z.tolist()}
+
+
 def main():
     begin=time.perf_counter()
     g=historical_triangle()
@@ -46,6 +59,10 @@ def main():
     nreal=256
     full=np.zeros_like(full_expected)
     cropped=np.zeros_like(cropped_expected)
+    full_ratios=[]
+    cropped_ratios=[]
+    full_auto=np.diagonal(full_expected,axis1=1,axis2=2).real
+    cropped_auto=np.diagonal(cropped_expected,axis1=1,axis2=2).real
     max_parseval=0.
     t=time.perf_counter()
     for i in range(nreal):
@@ -55,6 +72,8 @@ def main():
         x=values[start_sample:start_sample+cropped_axis.sample_count]
         q=periodogram(x,cropped_axis,sampler.channels,Observable.STRAIN).spectrum.values
         cropped+=q
+        full_ratios.append(np.mean(np.diagonal(p[active],axis1=1,axis2=2).real/full_auto,axis=0))
+        cropped_ratios.append(np.mean(np.diagonal(q,axis1=1,axis2=2).real/cropped_auto,axis=0))
         for data,csd,a in ((values,p,axis),(x,q,cropped_axis)):
             ms=np.mean(data**2,axis=0)
             integrated=np.sum(np.diagonal(csd,axis1=1,axis2=2).real,axis=0)*a.sample_rate_hz/a.sample_count
@@ -73,6 +92,8 @@ def main():
         "active_band_hz":[float(f[active[0]]),float(f[active[-1]])],
         "sky_nodes":len(sky.k),"coefficient_cube_bytes":sampler.coefficient_cube_bytes,
         "transfer_bytes":sampler.transfer_bytes,"full_grid_error":ef,"cropped_grid_error":ec,
+        "independent_full_record_mean_diagnostic":realization_mean_diagnostic(full_ratios),
+        "independent_cropped_record_mean_diagnostic":realization_mean_diagnostic(cropped_ratios),
         "max_relative_parseval_error":max_parseval,"preparation_s":preparation,
         "ensemble_s":ensemble_s,"whole_pilot_s":time.perf_counter()-begin,
         "peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
