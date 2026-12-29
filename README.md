@@ -40,3 +40,27 @@ python3 scripts/check_specification.py
 ## Licence
 
 GPL-3.0-only. See [LICENSE](LICENSE).
+
+### Native signal-only background projection
+
+```bash
+python -m pip install -r requirements-test.txt -e . ./native/python
+```
+
+```python
+from et_instrument.finite_arm import historical_triangle
+from gw_core.sky import gauss_legendre_sky
+from et_cosmology.projection import project_omega
+
+geometry = historical_triangle()
+sky = gauss_legendre_sky(24, 48, frame_id=geometry.frame_id)
+result = project_omega(geometry, [1., 10., 100., 1000.], sky,
+                       [1e-10]*4, hubble_s_inv=2.2e-18,
+                       basis="null", workers=4)
+print(result.spectrum.channels, result.spectrum.values)
+print(result.manifest())
+```
+
+The adapter uses the physical strain response, not the normalized ORF.
+The geometry is the historical ideal static bare-Michelson model; no
+optical cavity, real ET site, measured noise or forecast is implied.
