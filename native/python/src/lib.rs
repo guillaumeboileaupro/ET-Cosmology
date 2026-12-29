@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 use et_cosmology_kernels::{project,Bin,Source};
-use et_instrument_kernels::{Geometry,Positions,SkyTuple};
+use et_instrument_kernels::{Geometry,Positions,SkyTuple,Pair};
 use gw_cosmology_kernels::PhaseTransition;
 use pyo3::{exceptions::PyValueError,prelude::*,types::PyBytes};
 
@@ -40,9 +40,40 @@ fn project_phase_transition<'py>(py:Python<'py>,positions:Positions,frequencies:
     encoded(py,r)
 }
 
+fn packed_pairs<'py>(py:Python<'py>, size:usize, values:impl Iterator<Item=Pair>)
+    -> PyResult<Bound<'py,PyBytes>> {
+    PyBytes::new_with(py,size,|out|{
+        for (dst,value) in out.chunks_exact_mut(16).zip(values) {
+            dst[..8].copy_from_slice(&value[0].to_le_bytes());
+            dst[8..].copy_from_slice(&value[1].to_le_bytes());
+        }
+        Ok(())
+    })
+}
+
+#[pyfunction]
+fn noise_covariance<'py>(py:Python<'py>, factor:&Bound<'_,PyBytes>,
+    n:usize,q:usize,limit:usize)->PyResult<Bound<'py,PyBytes>> {
+    let bytes=factor.as_bytes();
+    let r=py.allow_threads(||et_cosmology_kernels::noise::covariance(bytes,n,q,limit))
+        .map_err(|e|PyValueError::new_err(format!("ET noise covariance: {e:?}")))?;
+    packed_pairs(py,r.len()*144,r.into_iter().flatten().flatten())
+}
+
+#[pyfunction]
+fn project_noise<'py>(py:Python<'py>,factor:&Bound<'_,PyBytes>,latent:&Bound<'_,PyBytes>,
+    n:usize,q:usize,limit:usize)->PyResult<Bound<'py,PyBytes>> {
+    let (a,z)=(factor.as_bytes(),latent.as_bytes());
+    let r=py.allow_threads(||et_cosmology_kernels::noise::project(a,z,n,q,limit))
+        .map_err(|e|PyValueError::new_err(format!("ET noise projection: {e:?}")))?;
+    packed_pairs(py,r.len()*48,r.into_iter().flatten())
+}
+
 #[pymodule]
 fn et_cosmology_native(m:&Bound<'_,PyModule>)->PyResult<()>{
     m.add_function(wrap_pyfunction!(project_omega,m)?)?;
     m.add_function(wrap_pyfunction!(project_phase_transition,m)?)?;
+    m.add_function(wrap_pyfunction!(noise_covariance,m)?)?;
+    m.add_function(wrap_pyfunction!(project_noise,m)?)?;
     Ok(())
 }
