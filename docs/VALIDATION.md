@@ -166,3 +166,27 @@ bytes respectively. The complete pilot took 6.464 s, peak process RSS
 72,084 KiB. See CI for manifests and all model/grid/sky identities.
 These are bounded static signal-only measurements and do not establish
 site/cavity response, anisotropic convergence, noise or likelihood.
+
+### Independent-record uncertainty of the crop
+
+[CI 52575862700](https://github.com/guillaumeboileaupro/ET-Cosmology/actions/runs/52575862700)
+passed on `c85f0d1cb30a60ae0287ae6d9508eb83580c0f6b`. Compute one
+frequency-averaged normalized auto ratio per independent latent record,
+then its mean and standard error SE = sample_std/sqrt(256) across
+records, not across frequency bins. Full and crop remain paired.
+
+| Record | Channel | Mean ratio | Independent-record SE | (mean-1)/SE |
+| --- | --- | ---: | ---: | ---: |
+| Full | D12 | 1.000786 | 0.001661 | 0.4732 |
+| Full | D123 | 0.997912 | 0.001613 | -1.2945 |
+| Full | N | 0.997761 | 0.001731 | -1.2936 |
+| Crop | D12 | 0.909490 | 0.069262 | -1.3068 |
+| Crop | D123 | 0.918603 | 0.066311 | -1.2275 |
+| Crop | N | 0.975950 | 0.018287 | -1.3152 |
+
+The crop mean departures are within 1.316 independent-record SE,
+consistent with finite sample variation for this fixture. The crop has
+much higher uncertainty despite many frequency bins, owing to shared
+source contributions/window leakage. This diagnostic is not a
+general likelihood independence test or proof of zero model bias.
+Rerun whole pilot 6.583 s, peak process RSS 72,276 KiB.
