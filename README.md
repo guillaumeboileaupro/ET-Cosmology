@@ -36,6 +36,7 @@ python3 scripts/check_specification.py
 - [Tasks](TODO.md)
 - [Validation](docs/VALIDATION.md)
 - [User workflows](docs/USER_EXPERIENCE.md)
+- [Notebook interface](docs/NOTEBOOK_INTERFACE.md)
 
 ## Licence
 
